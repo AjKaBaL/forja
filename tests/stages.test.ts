@@ -257,13 +257,14 @@ describe('atualizações (GitHub releases)', () => {
   const exe = new Uint8Array([77, 90, 1, 2, 3])
   const sha = createHash('sha256').update(exe).digest('hex')
   const releases = [
-    { tag_name: 'v1.1.0', name: 'Forja 1.1.0', published_at: '2026-11-10', body: 'novidades', assets: [{ name: 'Forja-Setup-1.1.0.exe', browser_download_url: 'https://github.com/AjKaBaL/forja/releases/download/v1.1.0/Forja-Setup-1.1.0.exe', size: 5, digest: `sha256:${sha}` }] },
+    { tag_name: 'v1.1.0', name: 'Forja 1.1.0', published_at: '2026-11-10', body: 'novidades', assets: [{ name: 'Forja-Portable-1.1.0.exe', browser_download_url: 'https://github.com/AjKaBaL/forja/releases/download/v1.1.0/Forja-Portable-1.1.0.exe', size: 9, digest: `sha256:${'a'.repeat(64)}` }, { name: 'Forja-Setup-1.1.0.exe', browser_download_url: 'https://github.com/AjKaBaL/forja/releases/download/v1.1.0/Forja-Setup-1.1.0.exe', size: 5, digest: `sha256:${sha}` }] },
     { tag_name: 'v1.0.0', name: 'Forja 1.0.0', published_at: '2026-11-01', body: '', assets: [{ name: 'Forja-Setup-1.0.0.exe', browser_download_url: 'https://github.com/AjKaBaL/forja/releases/download/v1.0.0/Forja-Setup-1.0.0.exe', size: 5, digest: null }] }
   ]
   it('lista versões (mais nova primeiro) e confere o SHA-256 antes de entregar o instalador', async () => {
     const f = fakeFetch({ '/releases?': () => releases, 'Forja-Setup-1.1.0.exe': () => new Response(exe), 'Forja-Setup-1.0.0.exe': () => new Response(exe) })
     const info = await listReleases(f.fn, 'AjKaBaL/forja', '1.0.0')
     expect(info.releases.map((r) => r.version)).toEqual(['1.1.0', '1.0.0'])
+    expect(info.releases[0].assetName).toBe('Forja-Setup-1.1.0.exe') // nunca o portátil
     expect(info.releases[0].sha256).toBe(sha)
     const file = await downloadRelease(f.fn, info.releases[0], join(tmp, 'upd'))
     expect(existsSync(file)).toBe(true)

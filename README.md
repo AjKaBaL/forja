@@ -111,6 +111,7 @@ npm run dist
 - **Another language**: the Portuguese text in the code is the key. Copy `src/shared/i18n/en.json`, translate the values, and add the language in `src/shared/i18n/index.ts` and in `installerLanguages`. `npm run e2e:languages` opens every page and lists what was left untranslated.
 - **Another AI service**: `src/shared/aiPresets.ts` has the list. Anything compatible with the OpenAI API works by address.
 - **New rules from Valve**: edit `rules/cs2-workshop.json` and raise `version`. It can also be imported in *Settings*, without a new build.
+- **Your own releases**: change `updatesRepo` in `src/main/settings.ts`. The update button only installs a file whose SHA-256 matches the one GitHub reports.
 - Keep **Valve's files out of the repository**: read them from the person's own CS2.
 - Keep the **selection check**: every retouch compares the pixels outside the selection and is cancelled if one changed.
 - Keep the **confirmation before sending**, and never accept the Steam agreement for someone.

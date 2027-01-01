@@ -37,7 +37,9 @@ export async function listReleases(fetchFn: FetchFn, repo: string, current: stri
   const releases: ReleaseInfo[] = raw
     .filter((r) => !r.draft && r.tag_name)
     .map((r) => {
-      const exe = (r.assets ?? []).find((a) => /\.exe$/i.test(a.name ?? ''))
+      // a versão tem o instalador e o portátil: o botão de atualizar usa o instalador
+      const exes = (r.assets ?? []).filter((a) => /\.exe$/i.test(a.name ?? '') && !/portable/i.test(a.name ?? ''))
+      const exe = exes.find((a) => /setup/i.test(a.name ?? '')) ?? exes[0]
       const digest = exe?.digest && /^sha256:[0-9a-f]{64}$/i.test(exe.digest) ? exe.digest.slice(7).toLowerCase() : null
       return {
         version: r.tag_name!.replace(/^v/, ''),

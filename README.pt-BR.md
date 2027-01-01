@@ -111,6 +111,7 @@ O `npm run e2e` abre o app de verdade fora da tela, com uma pasta de dados próp
 - **Outro idioma**: o texto em português do código é a chave. Copie `src/shared/i18n/en.json`, traduza os valores e acrescente o idioma em `src/shared/i18n/index.ts` e em `installerLanguages`. O `npm run e2e:languages` abre todas as páginas e lista o que ficou sem tradução.
 - **Outro serviço de IA**: a lista está em `src/shared/aiPresets.ts`. O que for compatível com a API da OpenAI funciona pelo endereço.
 - **Regras novas da Valve**: edite `rules/cs2-workshop.json` e aumente o `version`. Também dá para importar em *Configurações*, sem compilar de novo.
+- **Suas próprias versões**: troque o `updatesRepo` em `src/main/settings.ts`. O botão de atualizar só instala o arquivo cujo SHA-256 bate com o do GitHub.
 - Mantenha os **arquivos da Valve fora do repositório**: leia do CS2 da própria pessoa.
 - Mantenha a **conferência da seleção**: todo retoque compara os pixels de fora e é cancelado se algum mudou.
 - Mantenha a **confirmação antes de enviar**, e nunca aceite o acordo da Steam por alguém.

@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     image: { provider: 'none', baseUrl: 'http://127.0.0.1:7860', model: '', pricePerImageUsd: null }
   },
   language: 'auto',
-  updatesRepo: '',
+  updatesRepo: 'AjKaBaL/forja',
   projectsDir: null
 }
 
