@@ -1,0 +1,346 @@
+{
+  "version": 4,
+  "updatedAt": "2026-11-09",
+  "rules": [
+    {
+      "id": "styles.list",
+      "category": "Estilos de acabamento",
+      "description": "Estilos de acabamento de armas oficiais.",
+      "value": ["Solid Color", "Hydrographic", "Spray-Paint", "Anodized", "Anodized Multicolored", "Anodized Airbrushed", "Patina", "Custom Paint Job", "Gunsmith"],
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "styles.paint_style_numbers",
+      "category": "Estilos de acabamento",
+      "description": "Número de cada estilo no shader csgo_customweapon (F_PAINT_STYLE). Solid Color não define a flag (0).",
+      "value": { "0": "Solid Color", "1": "Hydrographic", "2": "Spray-Paint", "3": "Anodized", "4": "Anodized Multicolored", "5": "Anodized Airbrushed", "6": "Custom Paint Job", "7": "Patina", "8": "Gunsmith" },
+      "source": "Templates do CS2 Workshop Tools instalado (content/csgo/workshop/paintkits/templates/*.vmat)",
+      "verifiedAt": "2026-11-09",
+      "cs2Build": "26445667",
+      "status": "confirmada"
+    },
+    {
+      "id": "styles.variants",
+      "category": "Estilos de acabamento",
+      "description": "Variantes do CS2 além dos estilos clássicos: Extended (so, hy, sp, aq, cu, gs), Case Hardening (so, aq, gs) e Spray-Paint Halftone. As variantes Extended separam canais e acrescentam Overlay, metalness e outros controles. O app lê a lista real da ferramenta instalada a cada verificação.",
+      "source": "Templates do CS2 Workshop Tools instalado",
+      "verifiedAt": "2026-11-09",
+      "cs2Build": "26445667",
+      "status": "confirmada",
+      "notes": "A página oficial de documentação (texto da era CS:GO) não menciona as variantes Extended/Case Hardening/Halftone; elas existem na ferramenta."
+    },
+    {
+      "id": "styles.mapping",
+      "category": "Estilos de acabamento",
+      "description": "Estilos com padrão repetido/projetado: Hydrographic, Spray-Paint, Anodized Airbrushed. Estilos que seguem o UV da arma: Anodized Multicolored, Patina, Custom Paint Job, Gunsmith.",
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "a verificar",
+      "notes": "Confirmar no Workshop Item Editor durante a Etapa 4."
+    },
+    {
+      "id": "channels.paint_by_number",
+      "category": "Canais",
+      "description": "Estilos de padrão usam até 4 cores: color0 = camada base; color1 = canal R; color2 = canal G; color3 = canal B. A opacidade de cada camada vai para o canal correspondente (a base não entra).",
+      "value": { "maxColors": 4, "color0": "base", "color1": "R", "color2": "G", "color3": "B" },
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "channels.alpha_durability",
+      "category": "Canais",
+      "description": "Alpha do padrão controla durabilidade em Hydrographic, Custom Paint, Anodized Multicolored e Gunsmith: perto de 196 remove área repintável; 128 e 255 não têm efeito; abaixo de 128 aumenta a durabilidade (mais escuro = mais durável).",
+      "value": { "noEffect": [128, 255], "subtract": 196, "moreDurableBelow": 128 },
+      "source": "Weapon Finishes guide (Durability and Masking)",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "channels.anodized_multi_alpha_roughness",
+      "category": "Canais",
+      "description": "Anodized Multicolored: alpha 0–127 define rugosidade (invertida); acima de 128 usa a rugosidade da definição do acabamento. Gunsmith usa a mesma faixa 0–127 nas áreas de patina.",
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "channels.normal_support",
+      "category": "Canais",
+      "description": "Normal maps são aceitos em Patina, Custom Paint Job e Gunsmith.",
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "channels.normal_convention",
+      "category": "Canais",
+      "description": "Convenção do canal verde do normal map (DirectX ou OpenGL).",
+      "source": "Não informado na documentação oficial",
+      "verifiedAt": "2026-11-09",
+      "status": "a verificar",
+      "notes": "Comparar com custom_template_pattern_normal.tga da ferramenta instalada na Etapa 3."
+    },
+    {
+      "id": "texture.format",
+      "category": "Texturas",
+      "description": "Textura-fonte em TGA. 32 bits quando usa alpha; 24 bits sem alpha.",
+      "value": { "format": "tga", "bitsWithAlpha": 32, "bitsWithoutAlpha": 24 },
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "texture.square_pow2",
+      "category": "Texturas",
+      "description": "Todo padrão deve ser quadrado e com dimensões em potência de 2.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "texture.fitted_size",
+      "category": "Texturas",
+      "description": "Padrões que seguem o UV (fitted) usam 2048×2048. Padrões repetidos usam a menor potência de 2 que não perca qualidade. O template oficial custom_template_pattern.tga é 2048×2048, 32 bits.",
+      "value": { "fitted": 2048 },
+      "source": "Workshop FAQ + template instalado",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "cs2Build": "26445667",
+      "status": "confirmada"
+    },
+    {
+      "id": "texture.albedo_range",
+      "category": "Texturas",
+      "description": "Faixa de brilho do albedo (0–255): metálico entre 180 e 250 (até 90 pode ser aceitável); não metálico entre 55 e 220. Fora disso a chance de seleção é baixa.",
+      "value": { "metallic": [180, 250], "metallicMinAcceptable": 90, "nonMetallic": [55, 220] },
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "texture.extreme_colors",
+      "category": "Texturas",
+      "description": "Itens totalmente pretos, totalmente brancos ou totalmente saturados ficam ruins no jogo. Cores anodizadas escuras podem puxar para roxo/verde na compressão: usar cores um pouco mais claras.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "texture.seamless",
+      "category": "Texturas",
+      "description": "Todos os padrões devem ser contínuos (sem emenda visível).",
+      "source": "Style Guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopstyleguide",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "params.pattern_scale",
+      "category": "Parâmetros",
+      "description": "Escala do padrão: a maioria dos estilos cobre 36 polegadas; estilos com mapeamento triplanar, 18 polegadas. ignore_weapon_size_scale = 1 desliga o ajuste por tamanho de arma.",
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "params.ranges",
+      "category": "Parâmetros",
+      "description": "Deslocamento, rotação e desgaste são definidos como faixas; o jogo sorteia um valor dentro delas para cada item (pattern seed). Os limites numéricos, os valores padrão e quais variáveis a semente sorteia são lidos dos .vcompmat do CS2 Workshop Tools instalado (ex.: Texture Rotation −360…360, Texture Offset −1…1, Texture Scale −10…10, Pearlescent Scale −6…6; escala da textura de desgaste/grunge sorteada entre 1,6 e 1,8).",
+      "source": "Weapon Finishes guide + content/csgo/workshop/paintkits/templates/*.vcompmat",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada",
+      "notes": "A Forja lê os limites dos arquivos instalados a cada verificação; os números citados aqui são só exemplos da build verificada. Interpretação da Forja: variáveis sorteadas e a Wear Range são faixas mínimo–máximo; as demais são valor único."
+    },
+    {
+      "id": "wear.composite_inputs",
+      "category": "Desgaste",
+      "description": "Cada arma tem um material de composição (composite_inputs) com cavidade, oclusão, máscara de áreas sem pintura, máscaras de pintura por números (R/G/B), normais de superfície, posição 3D, escala de UV e comprimento da arma. O desgaste do jogo usa essas texturas com a textura de desgaste (paint_wear) e o grunge (gun_grunge) compartilhados.",
+      "source": "Arquivos do CS2 instalado: weapons/models/<arma>/materials/composite_inputs/*.vmat_c e os .vcompmat dos templates",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada",
+      "notes": "A conta exata de composição fica no shader compilado do jogo e não é pública. A prévia da Forja usa essas texturas oficiais com uma conta aproximada (src/shared/finishModel.ts). Nas facas a cavidade, a oclusão e o 'sem pintura' vêm juntos nos canais R, G e B de uma única textura."
+    },
+    {
+      "id": "wear.bands",
+      "category": "Desgaste",
+      "description": "Faixas de desgaste (float).",
+      "value": { "Factory New": [0.0, 0.07], "Minimal Wear": [0.07, 0.15], "Field-Tested": [0.15, 0.38], "Well-Worn": [0.38, 0.45], "Battle-Scarred": [0.45, 1.0] },
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "divergente",
+      "notes": "A página oficial diz 0.37/0.44; a Forja usa 0.38/0.45, os valores do jogo (os mesmos dos sites de inspeção e do mercado). A diferença só muda o rótulo da faixa na prévia."
+    },
+    {
+      "id": "wear.range_typical",
+      "category": "Desgaste",
+      "description": "A faixa não precisa ir de 0 a 1; muitos acabamentos vão de 0.0 a 0.6. O acabamento deve funcionar em toda a faixa escolhida.",
+      "value": { "typical": [0.0, 0.6] },
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.no_baked_effects",
+      "category": "Arte",
+      "description": "Não incluir sujeira, arranhões, oclusão de ambiente nem detalhes da própria arma na textura; o sistema de composição do jogo faz isso.",
+      "source": "Weapon Finishes guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfinishes",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.original",
+      "category": "Arte",
+      "description": "Todos os elementos precisam ser originais (inclusive padrões e texturas). Nada de material protegido por direito autoral, marcas registradas ou semelhança com pessoas/obras existentes.",
+      "source": "Workshop FAQ + Style Guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.no_advertising",
+      "category": "Arte",
+      "description": "O design não pode anunciar pessoa, time, empresa ou organização.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.no_symbols",
+      "category": "Arte",
+      "description": "Símbolos políticos, nacionais ou religiosos são rejeitados; obscenidade é rejeitada automaticamente.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.gold_reserved",
+      "category": "Arte",
+      "description": "Dourado é reservado para eventos especiais.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.low_violence",
+      "category": "Arte",
+      "description": "Toda submissão com caveiras ou sangue deve ter também uma versão de baixa violência.",
+      "source": "Style Guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopstyleguide",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.readability",
+      "category": "Arte",
+      "description": "O design deve ser legível e distinto, com bom contraste de valor e cor nas raridades altas. Elementos pensados para a visão em mãos são muito valorizados.",
+      "source": "Style Guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopstyleguide",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "art.backlogged_styles",
+      "category": "Arte",
+      "description": "Solid Color e Anodized simples têm muitas submissões na fila; é provável que já exista algo parecido pronto.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "submit.screenshots",
+      "category": "Submissão",
+      "description": "Incluir capturas de inspeção, em mãos e de lado, sem pós-processamento. Imagens promocionais são permitidas à parte. Arte conceitual e mood board são incentivados, não obrigatórios.",
+      "source": "Style Guide",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopstyleguide",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "submit.publisher",
+      "category": "Submissão",
+      "description": "Publicar pela ferramenta oficial (Workshop Item Editor/Publisher) ou pelo formulário da Workshop. Coautores podem ser definidos na seção de divisão de receita ao enviar.",
+      "source": "Workshop FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopfaq",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada"
+    },
+    {
+      "id": "submit.legal",
+      "category": "Submissão",
+      "description": "O usuário precisa aceitar pessoalmente o Steam Workshop Legal Agreement. Requisitos de conta, título e tags não constam nas páginas da Workshop do CS.",
+      "source": "Steam Workshop Legal Agreement",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/workshoplegalagreement",
+      "verifiedAt": "2026-11-09",
+      "status": "a verificar"
+    },
+    {
+      "id": "other.stickers",
+      "category": "Outros itens",
+      "description": "Adesivos: arte de trabalho 1024×1024 ou maior (no jogo, geralmente 512×512); pelo menos dois estilos por submissão; sem arranhões ou sujeira (o desgaste é automático).",
+      "source": "Sticker Creation Guide + FAQ",
+      "sourceUrl": "https://www.counter-strike.net/workshop/workshopstickers",
+      "verifiedAt": "2026-11-09",
+      "status": "confirmada",
+      "notes": "Fora do escopo inicial; a ferramenta instalada também tem pastas para chaveiros (keychains) e sprays."
+    }
+  ],
+  "weapons": [
+    { "id": "weapon_ak47", "name": "AK-47", "category": "Fuzis" },
+    { "id": "weapon_m4a1", "name": "M4A4", "category": "Fuzis" },
+    { "id": "weapon_m4a1_silencer", "name": "M4A1-S", "category": "Fuzis" },
+    { "id": "weapon_galilar", "name": "Galil AR", "category": "Fuzis" },
+    { "id": "weapon_famas", "name": "FAMAS", "category": "Fuzis" },
+    { "id": "weapon_sg556", "name": "SG 553", "category": "Fuzis" },
+    { "id": "weapon_aug", "name": "AUG", "category": "Fuzis" },
+    { "id": "weapon_awp", "name": "AWP", "category": "Rifles de precisão" },
+    { "id": "weapon_ssg08", "name": "SSG 08", "category": "Rifles de precisão" },
+    { "id": "weapon_g3sg1", "name": "G3SG1", "category": "Rifles de precisão" },
+    { "id": "weapon_scar20", "name": "SCAR-20", "category": "Rifles de precisão" },
+    { "id": "weapon_glock", "name": "Glock-18", "category": "Pistolas" },
+    { "id": "weapon_hkp2000", "name": "P2000", "category": "Pistolas" },
+    { "id": "weapon_usp_silencer", "name": "USP-S", "category": "Pistolas" },
+    { "id": "weapon_p250", "name": "P250", "category": "Pistolas" },
+    { "id": "weapon_elite", "name": "Dual Berettas", "category": "Pistolas" },
+    { "id": "weapon_fiveseven", "name": "Five-SeveN", "category": "Pistolas" },
+    { "id": "weapon_tec9", "name": "Tec-9", "category": "Pistolas" },
+    { "id": "weapon_cz75a", "name": "CZ75-Auto", "category": "Pistolas" },
+    { "id": "weapon_deagle", "name": "Desert Eagle", "category": "Pistolas" },
+    { "id": "weapon_revolver", "name": "R8 Revolver", "category": "Pistolas" },
+    { "id": "weapon_mac10", "name": "MAC-10", "category": "Submetralhadoras" },
+    { "id": "weapon_mp9", "name": "MP9", "category": "Submetralhadoras" },
+    { "id": "weapon_mp7", "name": "MP7", "category": "Submetralhadoras" },
+    { "id": "weapon_mp5sd", "name": "MP5-SD", "category": "Submetralhadoras" },
+    { "id": "weapon_ump45", "name": "UMP-45", "category": "Submetralhadoras" },
+    { "id": "weapon_p90", "name": "P90", "category": "Submetralhadoras" },
+    { "id": "weapon_bizon", "name": "PP-Bizon", "category": "Submetralhadoras" },
+    { "id": "weapon_nova", "name": "Nova", "category": "Pesadas" },
+    { "id": "weapon_xm1014", "name": "XM1014", "category": "Pesadas" },
+    { "id": "weapon_sawedoff", "name": "Sawed-Off", "category": "Pesadas" },
+    { "id": "weapon_mag7", "name": "MAG-7", "category": "Pesadas" },
+    { "id": "weapon_m249", "name": "M249", "category": "Pesadas" },
+    { "id": "weapon_negev", "name": "Negev", "category": "Pesadas" },
+    { "id": "weapon_taser", "name": "Zeus x27", "category": "Equipamento" }
+  ]
+}

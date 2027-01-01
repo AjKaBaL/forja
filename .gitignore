@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+e2e/screenshots/
+backups/
+saida/
+*.log
+*.sqlite
+.forja-dev/
+tools/

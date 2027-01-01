@@ -1,0 +1,41 @@
+# Windows installer and portable version. Run: npm run dist
+appId: com.ajkabal.forja
+productName: Forja
+copyright: Copyright © 2026 AjKaBaL
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+extraResources:
+  # Official rules: the app uses the copy in the data folder when it is newer.
+  - from: rules
+    to: rules
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  # Language list, welcome page and folder choice. build/installer.nsh saves the language for the app.
+  displayLanguageSelector: true
+  multiLanguageInstaller: true
+  installerLanguages: [en_US, pt_BR, es_ES, zh_CN, ru_RU, ko_KR]
+  include: build/installer.nsh
+  runAfterFinish: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Forja
+  # Uninstalling never deletes projects or the data folder (%APPDATA%\Forja).
+  deleteAppDataOnUninstall: false
+  artifactName: Forja-Setup-${version}.${ext}
+portable:
+  artifactName: Forja-Portable-${version}.${ext}
+publish: null
