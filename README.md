@@ -1,6 +1,6 @@
 # Forja
 
-*[Leia em português](README.pt-BR.md)*
+**English** · [Português](README.pt-BR.md) · [Español](README.es.md) · [中文](README.zh-CN.md) · [Русский](README.ru.md) · [한국어](README.ko.md)
 
 A Windows studio for making Counter-Strike 2 weapon finishes, from the first idea to the Steam Workshop. Paint the texture, see it on the real weapon in 3D, test the wear, check it against Valve's rules and send it through the official CS2 editor.
 
